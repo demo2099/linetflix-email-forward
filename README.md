@@ -1,6 +1,6 @@
-# Netflix 验证码转发平台
+# netflix 邮件验证中心
 
-一个轻量级的邮件转发系统，专门用于接收和查看 Netflix 等服务的验证码邮件。支持 Vercel 一键部署或自建服务器。
+一个轻量级的邮件验证接收系统，专门用于接收和查看 Netflix 等服务的验证码邮件。支持 Vercel 一键部署或自建服务器。
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/lthero-big/netflix-email-forward)
 

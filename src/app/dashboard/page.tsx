@@ -216,11 +216,17 @@ export default function DashboardPage() {
   return (
     <div className="dash-root min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
       {/* Header */}
-      <header className="dash-header sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+      <header className="dash-header sticky top-0 z-20">
         <div className="dash-header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-4">
-          <div className="dash-title-wrap min-w-0">
-            <h1 className="dash-title text-xl sm:text-2xl font-bold text-slate-900 truncate">邮件转发系统</h1>
-            <p className="dash-subtitle text-xs sm:text-sm text-slate-600 mt-1 truncate">安全转发 Netflix 验证邮件</p>
+          <div className="dash-title-wrap min-w-0 flex items-center gap-3">
+            <span className="dash-brand-mark" aria-hidden>N</span>
+            <div className="min-w-0">
+              <h1 className="dash-title truncate">
+                <span className="dash-title-brand">netflix</span>
+                <span className="dash-title-main">邮件验证中心</span>
+              </h1>
+              <p className="dash-subtitle truncate">验证码实时接收与查看</p>
+            </div>
           </div>
           <button
             onClick={handleLogout}
@@ -487,8 +493,9 @@ export default function DashboardPage() {
           font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
         }
         .dash-header {
-          background: rgba(255, 255, 255, 0.96);
-          border-bottom: 1px solid #e2e8f0;
+          background: linear-gradient(180deg, #141414 0%, #1a1a1a 100%);
+          border-bottom: 3px solid #e50914;
+          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
         }
         .dash-header-inner {
           max-width: 1200px;
@@ -499,19 +506,49 @@ export default function DashboardPage() {
           justify-content: space-between;
           gap: 12px;
         }
+        .dash-brand-mark {
+          flex-shrink: 0;
+          width: 40px;
+          height: 40px;
+          border-radius: 10px;
+          background: #e50914;
+          color: #fff;
+          font-size: 24px;
+          font-weight: 900;
+          font-family: "Arial Black", Impact, sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+          box-shadow: 0 3px 10px rgba(229, 9, 20, 0.4);
+          user-select: none;
+        }
         .dash-title {
           margin: 0;
-          font-size: 32px;
-          line-height: 1.15;
-          font-weight: 700;
+          font-size: 20px;
+          line-height: 1.2;
+          font-weight: 800;
+          letter-spacing: 0.2px;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0 7px;
+        }
+        .dash-title-brand {
+          color: #e50914;
+          font-family: "Arial Black", Impact, sans-serif;
+          font-weight: 900;
           letter-spacing: 0.5px;
-          color: #0f172a;
+        }
+        .dash-title-main {
+          color: #f5f5f5;
+          font-weight: 700;
         }
         .dash-subtitle {
-          margin: 6px 0 0;
-          color: #475569;
-          font-size: 14px;
-          letter-spacing: 0.2px;
+          margin: 3px 0 0;
+          color: #a3a3a3;
+          font-size: 12px;
+          letter-spacing: 1.2px;
         }
         .dash-logout {
           border: none;

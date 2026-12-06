@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Netflix验证码转发平台",
-  description: "轻量级邮件转发系统，专门用于接收和查看 Netflix 等服务的验证码邮件",
+  title: "netflix 邮件验证中心",
+  description: "Netflix 验证码实时接收与查看",
 };
 
 export default function RootLayout({

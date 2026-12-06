@@ -48,9 +48,17 @@ export default function LoginPage() {
       <div className="login-shell w-full max-w-md">
         <div className="login-card bg-white/98 rounded-2xl shadow-2xl overflow-hidden border border-white/40">
           {/* Header */}
-          <div className="login-header bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-6 sm:px-6 sm:py-8">
-            <h1 className="login-title text-2xl sm:text-3xl font-bold text-white tracking-tight">邮件转发系统</h1>
-            <p className="login-subtitle text-blue-100 text-sm sm:text-base mt-2">安全的 Netflix 邮件转发</p>
+          <div className="login-header">
+            <div className="login-brand">
+              <span className="login-brand-mark" aria-hidden>N</span>
+              <div className="login-brand-text">
+                <h1 className="login-title">
+                  <span className="login-title-brand">netflix</span>
+                  <span className="login-title-main">邮件验证中心</span>
+                </h1>
+                <p className="login-subtitle">验证码实时接收与查看</p>
+              </div>
+            </div>
           </div>
 
           {/* Form */}
@@ -65,7 +73,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="输入访问密码"
-                className="login-input w-full h-12 px-4 text-base border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                className="login-input w-full h-12 px-4 text-base text-slate-900 bg-white border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
                 disabled={isLoading}
                 required
               />
@@ -89,7 +97,7 @@ export default function LoginPage() {
           {/* Footer */}
           <div className="login-footer bg-gray-50 px-5 py-4 sm:px-6 border-t border-gray-200">
             <p className="login-footnote text-xs text-gray-600 text-center">
-              转发的邮件仅保存 7 天，之后自动删除
+              验证码邮件过期后自动删除（默认 30 分钟）
             </p>
           </div>
         </div>
@@ -113,20 +121,62 @@ export default function LoginPage() {
           border: 1px solid rgba(255, 255, 255, 0.4);
         }
         .login-header {
-          background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
-          padding: 24px 20px;
+          background: linear-gradient(180deg, #141414 0%, #1a1a1a 100%);
+          padding: 26px 22px 24px;
+          border-bottom: 3px solid #e50914;
+        }
+        .login-brand {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .login-brand-mark {
+          flex-shrink: 0;
+          width: 46px;
+          height: 46px;
+          border-radius: 12px;
+          background: #e50914;
+          color: #fff;
+          font-size: 28px;
+          font-weight: 900;
+          font-family: "Arial Black", Impact, sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          line-height: 1;
+          box-shadow: 0 4px 14px rgba(229, 9, 20, 0.45);
+          user-select: none;
+        }
+        .login-brand-text {
+          min-width: 0;
         }
         .login-title {
           margin: 0;
-          font-size: 30px;
+          font-size: 24px;
           line-height: 1.2;
           font-weight: 800;
           color: #fff;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0 8px;
+        }
+        .login-title-brand {
+          color: #e50914;
+          font-family: "Arial Black", Impact, sans-serif;
+          font-weight: 900;
+          letter-spacing: 0.5px;
+          text-transform: lowercase;
+        }
+        .login-title-main {
+          color: #f5f5f5;
+          font-weight: 700;
         }
         .login-subtitle {
-          margin: 10px 0 0;
-          color: #dbeafe;
-          font-size: 15px;
+          margin: 6px 0 0;
+          color: #a3a3a3;
+          font-size: 13px;
+          letter-spacing: 1.5px;
         }
         .login-form {
           padding: 20px;
@@ -150,6 +200,14 @@ export default function LoginPage() {
           font-size: 16px;
           outline: none;
           box-sizing: border-box;
+          /* 写死底色和字色：globals.css 暗色模式会把 body 字色变成浅色，
+             输入框在白卡上会变成白底白字 */
+          background: #ffffff;
+          color: #0f172a;
+          color-scheme: light;
+        }
+        .login-input::placeholder {
+          color: #94a3b8;
         }
         .login-input:focus {
           border-color: #3b82f6;
